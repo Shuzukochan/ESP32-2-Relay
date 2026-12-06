@@ -5278,7 +5278,7 @@
 				)
 			)
 		)
-		(symbol "Transistor_BJT:BC857"
+		(symbol "Transistor_BJT:BC847"
 			(pin_names
 				(offset 0) hide)
 			(exclude_from_sim no)
@@ -5293,7 +5293,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "BC857"
+			(property "Value" "BC847"
 				(at 5.08 0 0)
 				(effects
 					(font
@@ -5313,7 +5313,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BC860-D.pdf"
+			(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5323,7 +5323,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "0.1A Ic, 45V Vce, PNP Transistor, SOT-23"
+			(property "Description" "0.1A Ic, 45V Vce, NPN Transistor, SOT-23"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5332,7 +5332,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "PNP transistor"
+			(property "ki_keywords" "NPN Small Signal Transistor"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5341,7 +5341,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "ki_fp_filters" "SOT?323*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5350,7 +5350,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "BC857_0_1"
+			(symbol "BC847_0_1"
 				(polyline
 					(pts
 						(xy 0.635 0.635) (xy 2.54 2.54)
@@ -5389,7 +5389,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.286 -1.778) (xy 1.778 -2.286) (xy 1.27 -1.27) (xy 2.286 -1.778) (xy 2.286 -1.778)
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778) (xy 1.27 -1.778)
 					)
 					(stroke
 						(width 0)
@@ -5411,7 +5411,7 @@
 					)
 				)
 			)
-			(symbol "BC857_1_1"
+			(symbol "BC847_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 5.715)
@@ -7250,10 +7250,6 @@
 		(uuid "5f2d2c4b-1a70-4341-b99a-7c174b8526c8")
 	)
 	(no_connect
-		(at 57.15 149.86)
-		(uuid "5f601877-767b-47f1-9414-49923950cd42")
-	)
-	(no_connect
 		(at 292.1 62.23)
 		(uuid "602794f8-d04e-4b48-9814-6b6a9aa81fa9")
 	)
@@ -7292,10 +7288,6 @@
 	(no_connect
 		(at 57.15 127)
 		(uuid "82d4e179-6f0a-4c67-afcd-68a1d132775c")
-	)
-	(no_connect
-		(at 57.15 152.4)
-		(uuid "89f9c95a-666f-4e22-be47-d4d048ba330f")
 	)
 	(no_connect
 		(at 292.1 72.39)
@@ -7713,7 +7705,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 157.48) (xy 63.5 157.48)
+			(xy 57.15 152.4) (xy 63.5 152.4)
 		)
 		(stroke
 			(width 0)
@@ -8033,7 +8025,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 154.94) (xy 63.5 154.94)
+			(xy 57.15 149.86) (xy 63.5 149.86)
 		)
 		(stroke
 			(width 0)
@@ -9658,7 +9650,7 @@
 		)
 		(uuid "2ec9245d-632c-474e-a83f-8719fbd85dd7")
 	)
-	(label "IO_35"
+	(label "IO_33"
 		(at 109.22 182.88 180)
 		(fields_autoplaced yes)
 		(effects
@@ -9692,8 +9684,8 @@
 		)
 		(uuid "44801b72-4570-444c-ae50-247e0f41c795")
 	)
-	(label "IO_34"
-		(at 63.5 154.94 0)
+	(label "IO_32"
+		(at 63.5 149.86 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9726,7 +9718,7 @@
 		)
 		(uuid "5799720c-dd28-44ea-92f6-363f7fe9f7e7")
 	)
-	(label "IO_34"
+	(label "IO_32"
 		(at 109.22 137.16 180)
 		(fields_autoplaced yes)
 		(effects
@@ -9737,8 +9729,8 @@
 		)
 		(uuid "59a6d2e1-599f-4421-b289-c17c25e3f18c")
 	)
-	(label "IO_35"
-		(at 63.5 157.48 0)
+	(label "IO_33"
+		(at 63.5 152.4 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12954,7 +12946,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:BC857")
+		(lib_id "Transistor_BJT:BC847")
 		(at 154.94 182.88 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12972,7 +12964,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC857"
+		(property "Value" "BC847"
 			(at 160.02 184.1499 0)
 			(effects
 				(font
@@ -14732,7 +14724,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:BC857")
+		(lib_id "Transistor_BJT:BC847")
 		(at 154.94 137.16 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14750,7 +14742,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC857"
+		(property "Value" "BC847"
 			(at 160.02 138.4299 0)
 			(effects
 				(font
