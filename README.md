@@ -7,7 +7,7 @@ Mạch relay 2 kênh dùng **ESP32-WROOM-32**, có sẵn mạch nạp USB-C (CP2
 ![License](https://img.shields.io/badge/License-CERN--OHL--P--2.0-green)
 
 <p align="center">
-  <img src="docs/pcb-3d.png" width="80%" alt="ESP32 2-Channel Relay – 3D render">
+  <img src="docs/pcb-3d-front.png" width="80%" alt="ESP32 2-Channel Relay – 3D render">
 </p>
 
 | Mặt trên | Mặt dưới |
