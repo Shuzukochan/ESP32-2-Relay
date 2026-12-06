@@ -1,32 +1,52 @@
-# ESP32 2-Channel Relay Board
-
-Mạch relay 2 kênh dùng **ESP32-WROOM-32**, có sẵn mạch nạp USB-C (CP2102N) tự reset/boot, cách ly quang (PC817) cho từng kênh relay. Thiết kế bằng **KiCad**.
-
-![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
-![MCU](https://img.shields.io/badge/MCU-ESP32--WROOM--32-E7352C?logo=espressif&logoColor=white)
-![License](https://img.shields.io/badge/License-CERN--OHL--P--2.0-green)
+<h1 align="center">ESP32 2-Channel Relay Board</h1>
 
 <p align="center">
-  <img src="docs/pcb-3d-front.png" width="80%" alt="ESP32 2-Channel Relay – 3D render">
+  <b>Mạch relay 2 kênh dùng ESP32</b><br>
+  Wi-Fi + Bluetooth · cổng USB-C nạp code tự động · relay cách ly quang · terminal NO/COM/NC
 </p>
 
-| Mặt trên | Mặt dưới |
-|:---:|:---:|
-| <img src="docs/pcb-top.png" width="380"> | <img src="docs/pcb-bottom.png" width="380"> |
+<p align="center">
+  <img src="https://img.shields.io/badge/MCU-ESP32--WROOM--32-E7352C?logo=espressif&logoColor=white" alt="ESP32-WROOM-32">
+  <img src="https://img.shields.io/badge/Ngu%E1%BB%93n-5%20V%20USB--C-F9A825" alt="5 V USB-C">
+  <img src="https://img.shields.io/badge/Relay-2%20k%C3%AAnh-2E7D32" alt="2 relays">
+  <img src="https://img.shields.io/badge/Thi%E1%BA%BFt%20k%E1%BA%BF-KiCad%2010-314CB0?logo=kicad&logoColor=white" alt="KiCad 10">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--P--2.0-green" alt="CERN-OHL-P-2.0">
+</p>
 
-## Thông số
+<p align="center">
+  <img src="docs/pcb-3d-front.png" width="85%" alt="ESP32 2-Channel Relay Board">
+</p>
 
-| Mục | Giá trị |
+---
+
+## Giới thiệu
+
+Bo mạch điều khiển **2 relay** bằng **ESP32-WROOM-32**, dùng cho các dự án nhà thông minh, bật/tắt thiết bị điện qua Wi-Fi hoặc Bluetooth. Bo có sẵn mạch nạp USB-C nên chỉ cần một sợi cáp để cấp nguồn, nạp code và xem log — không cần mạch nạp rời hay bấm nút BOOT.
+
+## Tính năng
+
+- 📶 **ESP32-WROOM-32** — Wi-Fi 2.4 GHz + Bluetooth, lập trình bằng Arduino IDE, PlatformIO hoặc ESP-IDF.
+- 🔌 **USB-C tích hợp CP2102N** — tự động reset/boot khi nạp code, có chống tĩnh điện cho cổng USB.
+- 🔀 **2 relay SPDT** — mỗi kênh có đủ 3 cực **NO / COM / NC** trên terminal bắt vít.
+- 🛡️ **Cách ly quang PC817** — tách phần điều khiển của ESP32 khỏi cuộn relay.
+- 💡 **Đèn báo** — LED nguồn và LED trạng thái riêng cho từng relay.
+- 🔘 **Nút BOOT / RESET** trên bo.
+
+## Thông số kỹ thuật
+
+| Thông số | Giá trị |
 |---|---|
 | Vi điều khiển | ESP32-WROOM-32 (Wi-Fi + Bluetooth) |
-| Số kênh relay | 2 × SRD-05VDC-SL-C (SPDT, cuộn hút 5 V) |
-| Ngõ ra relay | Terminal block 3 chân 5.08 mm: **NO – COM – NC** |
-| Nguồn vào | 5 V qua USB-C hoặc header XH 2.54 mm 2 chân (J4) |
-| Ổn áp | AMS1117-3.3 (5 V → 3.3 V) |
-| USB-UART | CP2102N (QFN-28), chống ESD USBLC6-2SC6 |
-| Kích thước PCB | ~52.5 × 88.5 mm, 2 lớp |
+| Nguồn vào | 5 V qua USB-C, hoặc header XH 2 chân |
+| Ổn áp | AMS1117-3.3 |
+| Cổng USB | USB-C, chip CP2102N, chống ESD USBLC6-2SC6 |
+| Relay | 2 × SRD-05VDC-SL-C (SPDT, cuộn 5 V) |
+| Tiếp điểm relay | 10 A 250 VAC / 10 A 30 VDC (theo datasheet relay) |
+| Ngõ ra | 2 × terminal 3 chân 5.08 mm: NO – COM – NC |
+| Chân điều khiển | IO32 (relay 1), IO33 (relay 2), kích mức thấp |
+| Kích thước PCB | 52.5 × 88.5 mm, 2 lớp |
 
-## Sơ đồ khối
+## Nguyên lý hoạt động
 
 ```
 USB-C ──┬── USBLC6 (ESD) ── CP2102N ── TX/RX ──────────────┐
@@ -39,31 +59,52 @@ USB-C ──┬── USBLC6 (ESD) ── CP2102N ── TX/RX ─────�
         └── 5V ── PC817 (opto) ── BC847 ── Relay K1 / K2 ── J1 / J2
 ```
 
-## Các khối chính
+Mỗi kênh relay hoạt động như sau:
 
-- **Nguồn:** 5 V từ USB-C (CC1/CC2 kéo xuống 5.6 kΩ) hoặc J4. AMS1117-3.3 cấp 3.3 V cho ESP32. LED vàng (D1) báo nguồn.
-- **Nạp code:** CP2102N chuyển USB ↔ UART. Hai transistor BC847W dùng DTR/RTS để tự kéo `EN` và `IO0` — nạp từ Arduino IDE / PlatformIO / ESP-IDF không cần bấm nút.
-- **Nút bấm:** SW3 = **BOOT** (IO0), SW4 = **RESET** (EN).
-- **Relay (mỗi kênh):** GPIO kéo xuống mức thấp → dòng chạy từ 5 V qua 1 kΩ, LED opto PC817 và LED đỏ báo trạng thái → opto dẫn, cấp dòng vào base transistor NPN BC847 qua 2.2 kΩ (10 kΩ kéo xuống) → transistor đóng cuộn relay xuống GND. Diode 1N4007 xả ngược cho cuộn relay.
+1. ESP32 kéo chân điều khiển (IO32 / IO33) xuống **LOW**.
+2. Dòng chạy qua LED trong opto **PC817** và LED đỏ báo trạng thái.
+3. Opto dẫn, mở transistor **BC847**, transistor đóng cuộn relay xuống GND → **relay hút**, COM nối sang NO.
+4. Diode **1N4007** dập xung ngược của cuộn relay khi nhả.
 
-## Gán chân
+## Đấu nối
 
-| Chức năng | Chân ESP32 | Mức kích |
+### Cấp nguồn
+
+Cắm cáp **USB-C** từ máy tính hoặc cục sạc 5 V (≥ 1 A). Có thể cấp 5 V qua header **J4** (XH 2.54 mm) khi lắp cố định. LED vàng sáng báo có nguồn.
+
+### Đấu tải vào relay
+
+Mỗi relay có terminal 3 chân **NO – COM – NC**:
+
+| Cực | Ý nghĩa | Dùng khi |
 |---|---|---|
-| Relay 1 (K1 → J1) | **IO32** | LOW = đóng |
-| Relay 2 (K2 → J2) | **IO33** | LOW = đóng |
-| BOOT | IO0 | Nút SW3 + auto-boot |
-| RESET | EN | Nút SW4 + auto-reset |
-| UART | TX0 / RX0 | Nối CP2102N |
+| **COM** | Chân chung | Luôn đấu một dây của tải / nguồn vào đây |
+| **NO** | Thường hở | Tải **bật** khi relay hút (thường dùng) |
+| **NC** | Thường đóng | Tải **tắt** khi relay hút |
 
-### Code mẫu (Arduino)
+Ví dụ bật/tắt bóng đèn 220 V: dây **L** từ ổ điện → **COM**, **NO** → đèn, dây **N** nối thẳng vào đèn.
+
+> [!WARNING]
+> Ngõ ra relay có thể đóng cắt điện lưới 220 VAC. Ngắt điện trước khi đấu dây, không chạm vào mạch khi đang có điện lưới, và đặt bo trong hộp cách điện khi sử dụng.
+
+## Lập trình
+
+| Chức năng | Chân ESP32 | Ghi chú |
+|---|---|---|
+| Relay 1 (J1) | **IO32** | LOW = relay hút |
+| Relay 2 (J2) | **IO33** | LOW = relay hút |
+| BOOT | IO0 | Nút BOOT, tự động khi nạp code |
+| RESET | EN | Nút RESET, tự động khi nạp code |
+| UART | TX0 / RX0 | Serial qua cổng USB-C |
+
+Ví dụ Arduino — bật/tắt relay 1 mỗi giây:
 
 ```cpp
 #define RELAY1 32
 #define RELAY2 33
 
 void setup() {
-  pinMode(RELAY1, OUTPUT); digitalWrite(RELAY1, HIGH); // HIGH = tắt
+  pinMode(RELAY1, OUTPUT); digitalWrite(RELAY1, HIGH);  // HIGH = tắt
   pinMode(RELAY2, OUTPUT); digitalWrite(RELAY2, HIGH);
 }
 
@@ -73,26 +114,34 @@ void loop() {
 }
 ```
 
+Trong Arduino IDE chọn board **ESP32 Dev Module**, cắm USB-C và bấm Upload.
+
+## Hình ảnh
+
+| Mặt trên | Mặt dưới |
+|:---:|:---:|
+| <img src="docs/pcb-top.png" width="380" alt="Mặt trên"> | <img src="docs/pcb-bottom.png" width="380" alt="Mặt dưới"> |
+
 ## Danh sách linh kiện (BOM)
 
-| Ký hiệu | Giá trị | Footprint |
+| Ký hiệu | Linh kiện | Kiểu chân |
 |---|---|---|
 | U4 | ESP32-WROOM-32 | Module |
-| U8 | CP2102N-Axx-xQFN28 | QFN-28 5×5 mm |
+| U8 | CP2102N | QFN-28 |
 | U1 | AMS1117-3.3 | SOT-223 |
 | U7 | USBLC6-2SC6 | SOT-23-6 |
-| U5, U6 | PC817 | SMDIP-4 |
-| K1, K2 | SRD-05VDC-SL-C | Relay THT |
+| U5, U6 | PC817 | SMD DIP-4 |
+| K1, K2 | Relay SRD-05VDC-SL-C | THT |
 | Q1, Q2 | BC847 (NPN) | SOT-23 |
-| Q3, Q4 | BC847W | SOT-323 |
+| Q3, Q4 | BC847W (NPN) | SOT-323 |
 | D3, D5 | 1N4007 | SMA |
 | D8 | 1N4148 | SOD-123 |
-| D1 | LED vàng | 0603 |
-| D2, D4 | LED đỏ | 0603 |
-| J3 | USB-C 2.0 (GCT USB4105) | SMD |
-| J1, J2 | Terminal block 3P 5.08 mm | THT |
-| J4 | XH 2.54 mm 2P | THT |
-| SW3, SW4 | Nút nhấn SMD | CK PTS636 |
+| D1 | LED vàng (nguồn) | 0603 |
+| D2, D4 | LED đỏ (trạng thái relay) | 0603 |
+| J3 | Cổng USB-C 16 chân | SMD |
+| J1, J2 | Terminal 3 chân 5.08 mm | THT |
+| J4 | Header XH 2.54 mm 2 chân | THT |
+| SW3, SW4 | Nút nhấn SMD | — |
 | C1, C2 | 22 µF | 0603 |
 | C3, C14 | 10 µF | 0603 |
 | C4, C10, C13 | 100 nF | 0603 |
@@ -102,30 +151,23 @@ void loop() {
 | R9, R11 | 1 kΩ | 0603 |
 | R1 | 2 kΩ | 0603 |
 
-## Cấu trúc thư mục
+## Mở dự án
 
-```
-ESP32-2-Relay.kicad_pro   # Project KiCad
-ESP32-2-Relay.kicad_sch   # Schematic
-ESP32-2-Relay.kicad_pcb   # PCB layout
-ESP32-2-Relay.rar         # Bản nén project
-docs/                     # Ảnh render 3D
-Shuzuko_lib/              # Thư viện symbol, footprint, model 3D
-fp-lib-table, sym-lib-table
+Cần **KiCad 10** trở lên.
+
+```bash
+git clone https://github.com/Shuzukochan/ESP32-2-Relay.git
 ```
 
-## Mở project
+Mở `ESP32-2-Relay.kicad_pro`. Thư viện symbol, footprint và model 3D nằm sẵn trong thư mục `Shuzuko_lib/`, không cần cài thêm.
 
-1. Cài **KiCad 10** trở lên.
-2. Clone repo:
-   ```bash
-   git clone https://github.com/Shuzukochan/ESP32-2-Relay.git
-   ```
-3. Mở `ESP32-2-Relay.kicad_pro`. Thư viện `Shuzuko_lib` được tham chiếu tương đối qua `fp-lib-table` / `sym-lib-table`, không cần cấu hình thêm.
-
-## ⚠️ An toàn
-
-Ngõ ra relay có thể đóng cắt điện lưới 220 VAC. Kiểm tra kỹ khoảng cách cách điện, không chạm vào mạch khi đang cắm điện lưới, và dùng hộp bảo vệ khi lắp đặt.
+```text
+ESP32-2-Relay/
+├── ESP32-2-Relay.kicad_pro / _sch / _pcb   # Dự án KiCad
+├── Shuzuko_lib/                            # Thư viện symbol, footprint, model 3D
+├── docs/                                   # Ảnh render
+└── ESP32-2-Relay.rar                       # Bản lưu trữ dự án
+```
 
 ## Giấy phép
 
