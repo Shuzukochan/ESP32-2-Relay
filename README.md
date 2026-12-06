@@ -102,25 +102,15 @@ void loop() {
 | R9, R11 | 1 kΩ | 0603 |
 | R1 | 2 kΩ | 0603 |
 
-## Lịch sử sửa đổi
-
-### Rev 1.1
-- **Chuyển chân điều khiển relay từ IO34/IO35 sang IO32/IO33.** IO34–IO39 của ESP32 là chân *chỉ input*, không xuất/kéo dòng được nên không điều khiển được opto. Đã đi lại dây ngắn trên PCB tại chân module.
-- **Q1, Q2 đổi từ BC857 (PNP) sang BC847 (NPN).** Transistor nằm phía thấp (emitter nối GND) nên phải là NPN. Pinout SOT-23 giống nhau (1 = B, 2 = E, 3 = C), không đổi footprint.
-- File PCB đã lưu bằng KiCad 10.
-
-### Rev 1.0
-- Bản thiết kế đầu tiên (11/2024).
-
 ## Cấu trúc thư mục
 
 ```
 ESP32-2-Relay.kicad_pro   # Project KiCad
 ESP32-2-Relay.kicad_sch   # Schematic
 ESP32-2-Relay.kicad_pcb   # PCB layout
-ESP32-2-Relay.rar         # Bản nén project (Rev 1.0)
+ESP32-2-Relay.rar         # Bản nén project
 docs/                     # Ảnh render 3D
-Shuzuko_lib/              # Thư viện symbol, footprint, model 3D tự làm
+Shuzuko_lib/              # Thư viện symbol, footprint, model 3D
 fp-lib-table, sym-lib-table
 ```
 
