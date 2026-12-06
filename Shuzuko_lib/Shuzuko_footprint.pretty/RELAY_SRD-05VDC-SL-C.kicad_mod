@@ -40,7 +40,7 @@
   (pad "COM" thru_hole circle (at -8.1 0) (size 1.935 1.935) (drill 1.29) (layers "*.Cu" "*.Mask") (tstamp 5b8adc2d-1580-4f46-967d-0332a2d20b23))
   (pad "NC" thru_hole circle (at 6.1 -6) (size 1.98 1.98) (drill 1.32) (layers "*.Cu" "*.Mask") (tstamp f3828153-7a3c-4121-8cc9-b8866bd9fee4))
   (pad "NO" thru_hole circle (at 6.1 6) (size 1.98 1.98) (drill 1.32) (layers "*.Cu" "*.Mask") (tstamp a6e0a8df-655e-40a2-bc97-7408768754d3))
-  (model "${KIPRJMOD}/lib/3dmodel/SRD-05VDC-SL-C.step"
+  (model "${KIPRJMOD}/Shuzuko_lib/3dmodel/SRD-05VDC-SL-C.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz -90 0 0))
