@@ -1,6 +1,10 @@
 <h1 align="center">ESP32 2-Channel Relay Board</h1>
 
 <p align="center">
+  <b>Tiếng Việt</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <b>Mạch relay 2 kênh dùng ESP32</b><br>
   Wi-Fi + Bluetooth · cổng USB-C nạp code tự động · relay cách ly quang · terminal NO/COM/NC
 </p>
