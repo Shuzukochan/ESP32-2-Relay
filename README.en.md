@@ -175,4 +175,4 @@ ESP32-2-Relay/
 
 ## License
 
-Released under the [CERN Open Hardware Licence v2 – Permissive](LICENSE).
+Released under the [CERN Open Hardware Licence v2 – Permissive](LICENSE) · © 2024 Shuzukochan
